@@ -31,9 +31,6 @@ export const Route = createFileRoute("/shop/$slug")({
 
 function ShopPage() {
   const { shop: s, products } = Route.useLoaderData();
-  return (data ?? []) as unknown as CardProduct[];
-    },
-  });
   return (
     <div>
       <div className="relative h-40 w-full overflow-hidden bg-ink md:h-64">
