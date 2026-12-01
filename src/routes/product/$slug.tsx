@@ -127,7 +127,7 @@ function ProductPage() {
           </div>
           <h1 className="mt-3 text-2xl font-bold md:text-3xl">{product.name}</h1>
           {(product.brand || product.model) && (
-            <p className="mt-1 text-sm text-muted-foreground">{<>{product.brand ? <Link to="/brand/$slug" params={{ slug: brandSlug(product.brand) }} className="hover:text-primary">{product.brand}</Link> : null}{product.brand && product.model ? " · " : ""}{product.model}</>}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{<>{product.brand ? <span>{product.brand}</span> : null}{product.brand && product.model ? " · " : ""}{product.model}</>}</p>
           )}
           <div className="mt-5 flex items-baseline gap-3">
             <span className="font-display text-3xl font-extrabold">{formatRwf(product.price_rwf)}</span>
