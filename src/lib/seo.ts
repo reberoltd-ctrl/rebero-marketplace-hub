@@ -2,7 +2,7 @@ import { BRAND_MEDIA, cldUrl } from "@/lib/cloudinary";
 import { CONDITION_LABEL, formatRwf, type ProductCondition } from "@/lib/format";
 
 // The configured production origin, never the editor preview or caller-supplied headers.
-export const SITE_URL = "https://rebero-marketplace-hub.lovable.app";
+export const SITE_URL = "https://reberoo.vercel.app";
 export const SITE_NAME = "REBERO Store";
 export const siteUrl = (path: string) => new URL(path, `${SITE_URL}/`).href;
 export const brandSlug = (brand: string) => brand.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

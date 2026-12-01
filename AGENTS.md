@@ -38,3 +38,4 @@ use the editor.
 - Admin and seller areas live under `src/routes/_authenticated/`; admin pages render their own layout (no storefront header).
 - The Super Admin is created once via `/setup` (server fn `bootstrapSuperAdmin`) from the `SUPER_ADMIN_INITIAL_PASSWORD` secret and must change the password on first login.
 - Sitemap is served live by `src/routes/sitemap[.]xml.ts` (router-derived via `src/lib/sitemap.ts`); every route sets `staticData.sitemap`, demo shops/products are excluded because they are noindex.
+- Public site origin for canonical/og/sitemap is `SITE_URL` in `src/lib/seo.ts` (currently the Vercel domain the user chose); robots.txt Sitemap line must match it.
