@@ -11,6 +11,7 @@ import { useAuth } from "@/lib/auth";
 import { isValidRwandaPhone } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/account")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "My account — REBERO" }, { name: "robots", content: "noindex" }] }),
   component: Account,
 });

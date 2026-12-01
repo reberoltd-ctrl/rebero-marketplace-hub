@@ -16,7 +16,8 @@ const ROLES: { role: Role; label: string }[] = [
   { role: "affiliate", label: "Affiliate" }, { role: "customer", label: "Customer" },
 ];
 
-export const Route = createFileRoute("/_authenticated/admin/users")({ component: Users });
+export const Route = createFileRoute("/_authenticated/admin/users")({
+  staticData: { sitemap: false }, component: Users });
 
 function Users() {
   const qc = useQueryClient();

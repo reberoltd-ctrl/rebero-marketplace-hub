@@ -11,6 +11,7 @@ import { useMyShop } from "@/lib/seller";
 import { SPOTLIGHT_STATUS_BADGE, SPOTLIGHT_STATUS_LABEL } from "@/lib/spotlight";
 
 export const Route = createFileRoute("/_authenticated/seller/spotlight")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Homepage spotlight — REBERO Seller" }, { name: "robots", content: "noindex" }] }),
   component: SellerSpotlight,
 });

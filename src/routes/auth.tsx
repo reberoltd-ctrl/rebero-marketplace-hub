@@ -14,6 +14,7 @@ function safeRedirect(v: unknown): string | undefined {
 }
 
 export const Route = createFileRoute("/auth")({
+  staticData: { sitemap: false },
   validateSearch: (raw: Record<string, unknown>): { redirect?: string; mode?: "signup" } => {
     const out: { redirect?: string; mode?: "signup" } = {};
     const r = safeRedirect(raw["redirect"]);
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
       { title: "Sign in or create an account — REBERO" },
+      { name: "robots", content: "noindex" },
       { name: "description", content: "Sign in to REBERO to save products, track orders, sell electronics or join the affiliate programme." },
       { property: "og:title", content: "Sign in to REBERO" },
       { property: "og:description", content: "Free accounts for buyers, sellers and affiliates." },

@@ -7,9 +7,11 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/reset-password")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Set a new password — REBERO" },
+      { name: "robots", content: "noindex" },
       { name: "description", content: "Choose a new password for your REBERO account." },
       { property: "og:title", content: "Reset password — REBERO" },
       { property: "og:description", content: "Choose a new password for your REBERO account." },

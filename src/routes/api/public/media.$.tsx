@@ -4,6 +4,7 @@ const ALLOWED_BUCKETS = new Set(["product-images", "shop-media"]);
 
 // Serves public listing photos from private storage so link previews get a stable, absolute URL.
 export const Route = createFileRoute("/api/public/media/$")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       GET: async ({ params }) => {

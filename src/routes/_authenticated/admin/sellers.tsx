@@ -10,7 +10,8 @@ import type { Database } from "@/integrations/supabase/types";
 
 type Status = Database["public"]["Enums"]["verification_status"];
 
-export const Route = createFileRoute("/_authenticated/admin/sellers")({ component: Sellers });
+export const Route = createFileRoute("/_authenticated/admin/sellers")({
+  staticData: { sitemap: false }, component: Sellers });
 
 const badge = { pending: "warning", approved: "success", rejected: "destructive", suspended: "muted", unverified: "muted" } as const;
 

@@ -3,6 +3,7 @@ import { BadgeCheck, Percent, Store, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/sell")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Sell electronics on REBERO — Open your shop in Kigali" },

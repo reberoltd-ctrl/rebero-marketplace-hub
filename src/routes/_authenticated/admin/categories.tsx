@@ -11,7 +11,8 @@ import { CategoryIcon } from "@/components/site/CategoryIcon";
 import { supabase } from "@/integrations/supabase/client";
 import { slugify } from "@/lib/format";
 
-export const Route = createFileRoute("/_authenticated/admin/categories")({ component: Categories });
+export const Route = createFileRoute("/_authenticated/admin/categories")({
+  staticData: { sitemap: false }, component: Categories });
 
 function Categories() {
   const qc = useQueryClient();

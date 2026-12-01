@@ -10,7 +10,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { bpsToPercent, percentToBps } from "@/lib/commission";
 
-export const Route = createFileRoute("/_authenticated/admin/settings")({ component: Settings });
+export const Route = createFileRoute("/_authenticated/admin/settings")({
+  staticData: { sitemap: false }, component: Settings });
 
 function Settings() {
   const qc = useQueryClient();

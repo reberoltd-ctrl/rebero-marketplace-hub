@@ -20,6 +20,7 @@ import type { SearchParams } from "@/lib/search-params";
 import { HomeSpotlight } from "@/components/spotlight/HomeSpotlight";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   loader: () => getHomePage(),
   errorComponent: RetryError,
   notFoundComponent: () => <div className="container-page py-16"><h1>Marketplace unavailable</h1></div>,

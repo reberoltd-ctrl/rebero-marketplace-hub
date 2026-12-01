@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://rebero-marketplace-hub.lovable.app/sitemap.xml

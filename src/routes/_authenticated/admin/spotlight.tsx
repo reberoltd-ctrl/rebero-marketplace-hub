@@ -14,7 +14,8 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import { SPOTLIGHT_STATUS_BADGE, SPOTLIGHT_STATUS_LABEL, toLocalInput, type SpotlightStatus } from "@/lib/spotlight";
 
-export const Route = createFileRoute("/_authenticated/admin/spotlight")({ component: AdminSpotlight });
+export const Route = createFileRoute("/_authenticated/admin/spotlight")({
+  staticData: { sitemap: false }, component: AdminSpotlight });
 
 type SpotlightPatch = Database["public"]["Tables"]["shop_spotlights"]["Update"];
 

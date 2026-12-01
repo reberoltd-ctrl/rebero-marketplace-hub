@@ -3,6 +3,7 @@ import { SearchView } from "@/components/site/SearchView";
 import { validateSearchParams } from "@/lib/search-params";
 
 export const Route = createFileRoute("/search")({
+  staticData: { sitemap: true },
   validateSearch: validateSearchParams,
   head: () => ({
     meta: [

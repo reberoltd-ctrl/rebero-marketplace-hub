@@ -6,6 +6,7 @@ import { pageHead, breadcrumbs, jsonLd } from "@/lib/seo";
 import { validateSearchParams } from "@/lib/search-params";
 
 export const Route = createFileRoute("/category/$slug")({
+  staticData: { sitemap: true },
   validateSearch: validateSearchParams,
   loaderDeps: ({ search }) => search,
   loader: async ({ params, deps }) => {

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { bootstrapSuperAdmin, SUPER_ADMIN_EMAIL } from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/setup")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Platform setup — REBERO" },

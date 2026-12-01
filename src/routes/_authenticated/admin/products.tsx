@@ -14,7 +14,8 @@ import { CONDITION_LABEL, formatRwf } from "@/lib/format";
 
 type Status = Database["public"]["Enums"]["product_status"];
 
-export const Route = createFileRoute("/_authenticated/admin/products")({ component: Products });
+export const Route = createFileRoute("/_authenticated/admin/products")({
+  staticData: { sitemap: false }, component: Products });
 
 const badge = { pending: "warning", approved: "success", rejected: "destructive", removed: "muted" } as const;
 

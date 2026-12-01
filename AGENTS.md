@@ -37,3 +37,4 @@ use the editor.
 - Product and shop pages load via public server functions in `src/lib/public.functions.ts` so SSR can emit real og:image/price meta for WhatsApp/Facebook shares.
 - Admin and seller areas live under `src/routes/_authenticated/`; admin pages render their own layout (no storefront header).
 - The Super Admin is created once via `/setup` (server fn `bootstrapSuperAdmin`) from the `SUPER_ADMIN_INITIAL_PASSWORD` secret and must change the password on first login.
+- Sitemap is served live by `src/routes/sitemap[.]xml.ts` (router-derived via `src/lib/sitemap.ts`); every route sets `staticData.sitemap`, demo shops/products are excluded because they are noindex.

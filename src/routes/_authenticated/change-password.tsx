@@ -9,6 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 
 export const Route = createFileRoute("/_authenticated/change-password")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Change your password — REBERO" }, { name: "robots", content: "noindex" }] }),
   component: ChangePassword,
 });

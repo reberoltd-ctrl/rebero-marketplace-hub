@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
-export const Route = createFileRoute("/_authenticated/admin/audit")({ component: Audit });
+export const Route = createFileRoute("/_authenticated/admin/audit")({
+  staticData: { sitemap: false }, component: Audit });
 
 const LABEL: Record<string, string> = {
   role_granted: "Role granted", role_revoked: "Role removed", shop_applied: "Seller applied", shop_status_changed: "Shop status changed",

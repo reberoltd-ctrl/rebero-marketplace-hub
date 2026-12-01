@@ -6,6 +6,7 @@ import { fetchProducts } from "@/lib/catalog";
 import { useWishlist } from "@/lib/wishlist";
 
 export const Route = createFileRoute("/_authenticated/wishlist")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "My wishlist — REBERO" }, { name: "robots", content: "noindex" }] }),
   component: Wishlist,
 });

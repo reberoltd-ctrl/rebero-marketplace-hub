@@ -6,9 +6,11 @@ import { cart, cartSubtotal, groupBySeller, useCart } from "@/lib/cart";
 import { formatRwf } from "@/lib/format";
 
 export const Route = createFileRoute("/cart")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Your cart — REBERO" },
+      { name: "robots", content: "noindex" },
       { name: "description", content: "Review the electronics in your REBERO cart, grouped by seller." },
       { property: "og:title", content: "Your cart — REBERO" },
       { property: "og:description", content: "Review the electronics in your REBERO cart." },

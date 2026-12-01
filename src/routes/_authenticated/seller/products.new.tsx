@@ -4,6 +4,7 @@ import { ProductForm, emptyProduct } from "@/components/seller/ProductForm";
 import { useMyShop } from "@/lib/seller";
 
 export const Route = createFileRoute("/_authenticated/seller/products/new")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Add a product — REBERO Seller" }, { name: "robots", content: "noindex" }] }),
   component: NewProduct,
 });

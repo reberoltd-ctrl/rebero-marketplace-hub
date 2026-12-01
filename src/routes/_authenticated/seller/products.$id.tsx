@@ -4,6 +4,7 @@ import { ProductForm, type ProductFormValues } from "@/components/seller/Product
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/seller/products/$id")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Edit product — REBERO Seller" }, { name: "robots", content: "noindex" }] }),
   component: EditProduct,
 });

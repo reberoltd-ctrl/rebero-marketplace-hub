@@ -3,6 +3,7 @@ import { Link2, MousePointerClick, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/affiliate")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "REBERO Affiliate Programme — Share products, earn 1%" },

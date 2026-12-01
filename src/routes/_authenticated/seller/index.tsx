@@ -18,6 +18,7 @@ import { useMyShop } from "@/lib/seller";
 import { ShopBranding } from "@/components/seller/ShopBranding";
 
 export const Route = createFileRoute("/_authenticated/seller/")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [{ title: "Seller dashboard — REBERO" }, { name: "robots", content: "noindex" }] }),
   component: SellerHome,
 });

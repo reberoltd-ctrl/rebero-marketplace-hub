@@ -8,6 +8,7 @@ import { cldUrl } from "@/lib/cloudinary";
 import { getShopPage } from "@/lib/public.functions";
 
 export const Route = createFileRoute("/shop/$slug")({
+  staticData: { sitemap: true },
   loader: async ({ params }) => {
     const res = await getShopPage({ data: { slug: params.slug } });
     if (!res.shop) throw notFound();

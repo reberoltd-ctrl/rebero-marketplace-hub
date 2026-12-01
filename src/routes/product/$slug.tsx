@@ -18,6 +18,7 @@ import { useWishlist } from "@/lib/wishlist";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/product/$slug")({
+  staticData: { sitemap: true },
   validateSearch: (raw: Record<string, unknown>): { ref?: string } =>
     typeof raw["ref"] === "string" && /^[0-9a-f-]{36}$/i.test(raw["ref"]) ? { ref: raw["ref"] } : {},
   loader: async ({ params }) => {
