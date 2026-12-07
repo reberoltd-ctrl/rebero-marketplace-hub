@@ -75,11 +75,11 @@ function CartPage() {
           <h2 className="font-bold">Summary</h2>
           <dl className="mt-4 space-y-2 text-sm">
             <div className="flex justify-between"><dt className="text-muted-foreground">Items</dt><dd>{formatRwf(subtotal)}</dd></div>
-            <div className="flex justify-between"><dt className="text-muted-foreground">Delivery</dt><dd className="text-muted-foreground">Set by each seller</dd></div>
+            <div className="flex justify-between"><dt className="text-muted-foreground">Delivery</dt><dd className="text-muted-foreground">Shown at checkout</dd></div>
             <div className="flex justify-between border-t pt-2 text-base font-bold"><dt>Total</dt><dd>{formatRwf(subtotal)}</dd></div>
           </dl>
-          <Button className="mt-5 w-full" size="lg" disabled>Checkout</Button>
-          <p className="mt-3 text-xs text-muted-foreground">Checkout opens once Mobile Money payments are connected. Your cart is saved on this device.</p>
+          <Button asChild className="mt-5 w-full" size="lg"><Link to="/checkout">Checkout</Link></Button>
+          <p className="mt-3 text-xs text-muted-foreground">No account needed. Delivery fee is shown at checkout. Your cart is saved on this device.</p>
         </aside>
       </div>
     </div>

@@ -19,16 +19,17 @@ export type Database = {
           action: string
           actor_id: string | null
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           entity_id: string | null
           entity_type: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           entity_id?: string | null
           entity_type: string
           id?: string
@@ -37,7 +38,7 @@ export type Database = {
           action?: string
           actor_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           entity_id?: string | null
           entity_type?: string
           id?: string
@@ -55,6 +56,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           icon?: string | null
@@ -93,6 +95,7 @@ export type Database = {
           province: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           is_active?: boolean
@@ -109,24 +112,147 @@ export type Database = {
         }
         Relationships: []
       }
+      order_items: {
+        Row: {
+          condition: Database["public"]["Enums"]["product_condition"]
+          id: string
+          line_total_rwf: number
+          order_id: string
+          product_id: string | null
+          product_name: string
+          quantity: number
+          shop_id: string | null
+          shop_name: string | null
+          unit_price_rwf: number
+        }
+        ComputedFields: never
+        Insert: {
+          condition: Database["public"]["Enums"]["product_condition"]
+          id?: string
+          line_total_rwf: number
+          order_id: string
+          product_id?: string | null
+          product_name: string
+          quantity: number
+          shop_id?: string | null
+          shop_name?: string | null
+          unit_price_rwf: number
+        }
+        Update: {
+          condition?: Database["public"]["Enums"]["product_condition"]
+          id?: string
+          line_total_rwf?: number
+          order_id?: string
+          product_id?: string | null
+          product_name?: string
+          quantity?: number
+          shop_id?: string | null
+          shop_name?: string | null
+          unit_price_rwf?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          admin_notes: string | null
+          created_at: string
+          customer_name: string
+          customer_phone: string
+          delivery_fee_rwf: number
+          district: string
+          id: string
+          idempotency_key: string
+          instructions: string | null
+          latitude: number | null
+          longitude: number | null
+          order_number: string
+          sector: string
+          status: Database["public"]["Enums"]["order_status"]
+          street: string
+          subtotal_rwf: number
+          total_rwf: number
+          updated_at: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          admin_notes?: string | null
+          created_at?: string
+          customer_name: string
+          customer_phone: string
+          delivery_fee_rwf?: number
+          district: string
+          id?: string
+          idempotency_key: string
+          instructions?: string | null
+          latitude?: number | null
+          longitude?: number | null
+          order_number: string
+          sector: string
+          status?: Database["public"]["Enums"]["order_status"]
+          street: string
+          subtotal_rwf: number
+          total_rwf: number
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          admin_notes?: string | null
+          created_at?: string
+          customer_name?: string
+          customer_phone?: string
+          delivery_fee_rwf?: number
+          district?: string
+          id?: string
+          idempotency_key?: string
+          instructions?: string | null
+          latitude?: number | null
+          longitude?: number | null
+          order_number?: string
+          sector?: string
+          status?: Database["public"]["Enums"]["order_status"]
+          street?: string
+          subtotal_rwf?: number
+          total_rwf?: number
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       platform_settings: {
         Row: {
           key: string
           updated_at: string
           updated_by: string | null
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
           updated_by?: string | null
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
           updated_by?: string | null
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -140,6 +266,7 @@ export type Database = {
           storage_path: string | null
           url: string
         }
+        ComputedFields: never
         Insert: {
           cloudinary_public_id?: string | null
           created_at?: string
@@ -185,13 +312,14 @@ export type Database = {
           rejection_reason: string | null
           shop_id: string
           slug: string
-          specs: Json
+          specs: NonNullable<Json>
           status: Database["public"]["Enums"]["product_status"]
           stock: number
           updated_at: string
           view_count: number
           warranty: string | null
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           category_id?: string | null
@@ -208,7 +336,7 @@ export type Database = {
           rejection_reason?: string | null
           shop_id: string
           slug: string
-          specs?: Json
+          specs?: NonNullable<Json>
           status?: Database["public"]["Enums"]["product_status"]
           stock?: number
           updated_at?: string
@@ -231,7 +359,7 @@ export type Database = {
           rejection_reason?: string | null
           shop_id?: string
           slug?: string
-          specs?: Json
+          specs?: NonNullable<Json>
           status?: Database["public"]["Enums"]["product_status"]
           stock?: number
           updated_at?: string
@@ -266,6 +394,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           account_status?: string
           avatar_url?: string | null
@@ -298,6 +427,7 @@ export type Database = {
           shop_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_registration?: string | null
           id_number?: string | null
@@ -344,6 +474,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cloudinary_public_id?: string | null
           created_at?: string
@@ -410,6 +541,7 @@ export type Database = {
           status: Database["public"]["Enums"]["verification_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           approved_at?: string | null
@@ -469,6 +601,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -489,6 +622,7 @@ export type Database = {
           product_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           product_id: string
@@ -527,11 +661,12 @@ export type Database = {
           roles: Database["public"]["Enums"]["app_role"][]
         }[]
       }
-      admin_overview: { Args: never; Returns: Json }
+      admin_overview: { Args: Record<PropertyKey, never>; Returns: Json }
       can_manage_product: {
         Args: { _product_id: string; _user_id: string }
         Returns: boolean
       }
+      checkout_config: { Args: Record<PropertyKey, never>; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -547,6 +682,21 @@ export type Database = {
       owns_shop: {
         Args: { _shop_id: string; _user_id: string }
         Returns: boolean
+      }
+      place_order: {
+        Args: {
+          _customer_name: string
+          _customer_phone: string
+          _district: string
+          _idempotency_key: string
+          _instructions: string
+          _items: Json
+          _latitude: number
+          _longitude: number
+          _sector: string
+          _street: string
+        }
+        Returns: Json
       }
       setting_bool: {
         Args: { _default: boolean; _key: string }
@@ -565,6 +715,14 @@ export type Database = {
     }
     Enums: {
       app_role: "super_admin" | "admin" | "seller" | "customer" | "affiliate"
+      order_status:
+        | "pending"
+        | "whatsapp_contacted"
+        | "confirmed"
+        | "processing"
+        | "shipped"
+        | "delivered"
+        | "cancelled"
       product_condition: "new" | "refurbished" | "used"
       product_status: "pending" | "approved" | "rejected" | "removed"
       spotlight_status: "pending" | "approved" | "rejected" | "ended"
@@ -702,6 +860,15 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["super_admin", "admin", "seller", "customer", "affiliate"],
+      order_status: [
+        "pending",
+        "whatsapp_contacted",
+        "confirmed",
+        "processing",
+        "shipped",
+        "delivered",
+        "cancelled",
+      ],
       product_condition: ["new", "refurbished", "used"],
       product_status: ["pending", "approved", "rejected", "removed"],
       spotlight_status: ["pending", "approved", "rejected", "ended"],

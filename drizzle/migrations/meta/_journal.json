@@ -29,6 +29,13 @@
       "when": 1795493609621,
       "tag": "0003_cloudinary_public_ids",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796633158162,
+      "tag": "0004_guest_orders",
+      "breakpoints": true
     }
   ]
 }
