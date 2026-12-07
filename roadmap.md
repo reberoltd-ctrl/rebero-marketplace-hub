@@ -30,3 +30,9 @@
 - [ ] Reviews, notifications, support & disputes
 - [ ] Subscriptions, ads/featured listings, reports & CSV export
 - [ ] Kinyarwanda language, PWA, legal pages, docs
+
+## Checkout & orders (in progress)
+- [x] Orders database, guest checkout page, WhatsApp ordering, success page
+- [ ] Delivery fee per district (user chose this; currently flat 2,000 RWF)
+- [ ] Admin orders page (statuses, notes, search, reports) + settings fields
+- [ ] Affiliate "Coming Soon" button; browser test of checkout
