@@ -1,4 +1,15 @@
-import { CONDITION_LABEL, formatRwf, type ProductCondition } from "@/lib/format";
+import { CONDITION_LABEL, formatRwf, isValidRwandaPhone, type ProductCondition } from "@/lib/format";
+
+export function deliveryDetailsError(c: Pick<OrderCustomer, "district" | "sector" | "street">): string | null {
+  if (!c.district || c.sector.trim().length < 2 || c.street.trim().length < 2) return "Please complete your delivery address.";
+  return null;
+}
+
+export function customerDetailsError(c: Pick<OrderCustomer, "name" | "phone">): string | null {
+  if (c.name.trim().length < 2) return "Please enter your full name.";
+  if (!isValidRwandaPhone(c.phone)) return "Enter a valid Rwandan phone number, e.g. 078 123 4567.";
+  return null;
+}
 
 export const ORDER_STATUSES = ["pending", "whatsapp_contacted", "confirmed", "processing", "shipped", "delivered", "cancelled"] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];

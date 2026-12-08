@@ -33,6 +33,9 @@
 
 ## Checkout & orders (in progress)
 - [x] Orders database, guest checkout page, WhatsApp ordering, success page
+- [x] Three-step checkout: delivery address, customer details, payment and final review
+- [x] "Place order" saves the order, opens WhatsApp automatically and shows it in admin
 - [ ] Delivery fee per district (user chose this; currently flat 2,000 RWF)
-- [ ] Admin orders page (statuses, notes, search, reports) + settings fields
-- [ ] Affiliate "Coming Soon" button; browser test of checkout
+- [x] Admin orders page (statuses, notes, search); reports and settings fields still open
+- [x] Browser test of all checkout steps, automatic WhatsApp opening, admin record and mobile layout
+- [ ] Affiliate "Coming Soon" button

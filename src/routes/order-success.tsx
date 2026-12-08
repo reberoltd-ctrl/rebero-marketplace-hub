@@ -35,7 +35,7 @@ function OrderSuccess() {
         <p className="mt-2 text-muted-foreground">Order number</p>
         <p className="text-2xl font-extrabold tracking-wide text-primary">{order || "—"}</p>
         {last && <p className="mt-1 text-sm text-muted-foreground">Total {formatRwf(last.total)}</p>}
-        <p className="mt-4 text-sm text-muted-foreground">Send the WhatsApp message so REBERO can confirm your order, payment and delivery.</p>
+        <p className="mt-4 text-sm text-muted-foreground">WhatsApp should now be open with your order details ready. Send the prepared message so REBERO can confirm your order, payment and delivery.</p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
           {last && <Button asChild><a href={last.url} target="_blank" rel="noreferrer"><MessageCircle /> Open WhatsApp</a></Button>}
           <Button asChild variant="outline"><Link to="/search">Continue shopping</Link></Button>
