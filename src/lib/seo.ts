@@ -7,19 +7,19 @@ export const SITE_NAME = "REBERO Store";
 export const siteUrl = (path: string) => new URL(path, `${SITE_URL}/`).href;
 export const brandSlug = (brand: string) => brand.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-export function pageHead(title: string, description: string, path: string, options: { noindex?: boolean; image?: string | null; type?: string } = {}) {
-  const image = options.image?.startsWith("https://") ? cldUrl(options.image, { width: 1200, height: 630, crop: "fill", format: "jpg" }) : null;
+export function pageHead(title: string, description: string, path: string, options: { noindex?: boolean; image?: string | null; type?: string; shareTitle?: string; shareDescription?: string; fullImage?: boolean } = {}) {
+  const image = options.image?.startsWith("https://") ? cldUrl(options.image, options.fullImage ? { width: 1200, crop: "limit", format: "jpg" } : { width: 1200, height: 630, crop: "fill", format: "jpg" }) : null;
   return {
     meta: [
       { title },
       { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
+      { property: "og:title", content: options.shareTitle ?? title },
+      { property: "og:description", content: options.shareDescription ?? description },
       { property: "og:type", content: options.type ?? "website" },
       { property: "og:url", content: siteUrl(path) },
       { name: "twitter:card", content: image ? "summary_large_image" : "summary" },
-      { name: "twitter:title", content: title },
-      { name: "twitter:description", content: description },
+      { name: "twitter:title", content: options.shareTitle ?? title },
+      { name: "twitter:description", content: options.shareDescription ?? description },
       ...(image ? [{ property: "og:image", content: image }, { name: "twitter:image", content: image }] : []),
       ...(options.noindex ? [{ name: "robots", content: "noindex, follow" }] : []),
     ],

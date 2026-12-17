@@ -33,10 +33,9 @@ export const Route = createFileRoute("/product/$slug")({
     if (!p) return pageHead("Product unavailable | REBERO Store", "This product is not publicly available.", "/product/unavailable", { noindex: true });
     const path = `/product/${encodeURIComponent(p.slug)}`;
     const img = [...p.images].sort((a, b) => a.sort_order - b.sort_order)[0]?.url;
-    const head = pageHead(`${p.name} Price in Rwanda | REBERO Store`, productDescription(p), path, { noindex: p.shop.is_demo, image: img ?? null, type: "product" });
+    const head = pageHead(`${p.name} Price in Rwanda | REBERO Store`, productDescription(p), path, { noindex: p.shop.is_demo, image: img ?? null, type: "product", shareTitle: p.name, shareDescription: p.shop.name, fullImage: true });
     return {
       ...head,
-      meta: [...head.meta, ...(!p.shop.is_demo ? [{ property: "product:price:amount", content: String(p.price_rwf) }, { property: "product:price:currency", content: "RWF" }] : [])],
       scripts: [jsonLd(breadcrumbs([{ name: "Home", path: "/" }, ...(p.category ? [{ name: p.category.name, path: `/category/${encodeURIComponent(p.category.slug)}` }] : []), { name: p.name, path }])), ...(!p.shop.is_demo ? [jsonLd(productSchema(p))] : [])],
     };
   },
@@ -153,7 +152,7 @@ function ProductPage() {
 
           <div className="mt-6">
             <p className="mb-2 text-sm font-semibold">Share this product</p>
-            <ShareButtons slug={product.slug} name={product.name} priceLabel={formatRwf(product.price_rwf)} />
+            <ShareButtons slug={product.slug} name={product.name} shopName={product.shop.name} />
           </div>
 
           <div className="mt-6 grid gap-3 rounded-xl border bg-card p-4 text-sm">

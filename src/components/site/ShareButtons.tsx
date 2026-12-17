@@ -17,11 +17,11 @@ function WhatsAppIcon() {
   );
 }
 
-export function ShareButtons({ slug, name, priceLabel, compact = false }: { slug: string; name: string; priceLabel: string; compact?: boolean }) {
+export function ShareButtons({ slug, name, shopName, compact = false }: { slug: string; name: string; shopName: string; compact?: boolean }) {
   const { roles, user } = useAuth();
   const affiliateId = roles.includes("affiliate") ? user?.id : null;
   const getUrl = () => buildShareUrl(slug, window.location.origin, affiliateId);
-  const text = `${name} — ${priceLabel} on REBERO`;
+  const text = `${name}\n${shopName}`;
 
   const copy = async () => {
     try {

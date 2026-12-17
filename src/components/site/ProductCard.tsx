@@ -66,7 +66,7 @@ export function ProductCard({ product }: { product: CardProduct }) {
             {off && <div className="text-xs text-muted-foreground line-through">{formatRwf(product.compare_at_price_rwf)}</div>}
           </div>
           <div className="flex items-center">
-            <ShareButtons slug={product.slug} name={product.name} priceLabel={formatRwf(product.price_rwf)} compact />
+            <ShareButtons slug={product.slug} name={product.name} shopName={product.shop.name} compact />
             <Button type="button" size="icon" onClick={addToCart} disabled={product.stock < 1} aria-label={`Add ${product.name} to cart`}>
               <ShoppingCart />
             </Button>
