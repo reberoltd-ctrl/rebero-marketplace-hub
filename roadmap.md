@@ -39,3 +39,7 @@
 - [x] Admin orders page (statuses, notes, search); reports and settings fields still open
 - [x] Browser test of all checkout steps, automatic WhatsApp opening, admin record and mobile layout
 - [ ] Affiliate "Coming Soon" button
+
+## Admin visitor & sharing analytics
+- [x] Instrument existing product sharing actions without counting failed copies or cancelled native shares
+- [ ] Display visitor and product sharing totals with period filters — Vercel website selected; waiting on permission for new tracking or the existing analytics service

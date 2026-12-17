@@ -26,6 +26,7 @@ export function ShareButtons({ slug, name, shopName, compact = false }: { slug: 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(getUrl());
+      window.__lovableEvents?.track?.("project.product_shared", { product_slug: slug, channel: "copy" });
       toast.success(affiliateId ? "Your affiliate link is copied" : "Product link copied");
     } catch {
       toast.error("Could not copy the link");
@@ -35,6 +36,7 @@ export function ShareButtons({ slug, name, shopName, compact = false }: { slug: 
     if (navigator.share) {
       try {
         await navigator.share({ title: name, text, url: getUrl() });
+        window.__lovableEvents?.track?.("project.product_shared", { product_slug: slug, channel: "native" });
       } catch {
         /* cancelled */
       }
@@ -55,13 +57,19 @@ export function ShareButtons({ slug, name, shopName, compact = false }: { slug: 
     <div className="flex flex-wrap gap-2">
       <Button type="button" variant="outline" size="sm" asChild>
         <a href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer"
-          onClick={(e) => { e.currentTarget.href = `https://wa.me/?text=${encodeURIComponent(`${text} ${getUrl()}`)}`; }}>
+          onClick={(e) => {
+            e.currentTarget.href = `https://wa.me/?text=${encodeURIComponent(`${text} ${getUrl()}`)}`;
+            window.__lovableEvents?.track?.("project.product_shared", { product_slug: slug, channel: "whatsapp" });
+          }}>
           <WhatsAppIcon /> WhatsApp
         </a>
       </Button>
       <Button type="button" variant="outline" size="sm" asChild>
         <a href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener noreferrer"
-          onClick={(e) => { e.currentTarget.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(getUrl())}`; }}>
+          onClick={(e) => {
+            e.currentTarget.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(getUrl())}`;
+            window.__lovableEvents?.track?.("project.product_shared", { product_slug: slug, channel: "facebook" });
+          }}>
           <Facebook /> Facebook
         </a>
       </Button>

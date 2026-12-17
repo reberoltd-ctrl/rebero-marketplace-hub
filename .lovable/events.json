@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.product_shared": {
+      "event_schema_version": 1,
+      "description": "A product link was copied, native sharing completed, or a WhatsApp/Facebook sharing window was opened. External delivery is not confirmed.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "enum": [
+              "copy",
+              "native",
+              "whatsapp",
+              "facebook"
+            ],
+            "type": "string"
+          },
+          "product_slug": {
+            "maxLength": 200,
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_slug",
+          "channel"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}
